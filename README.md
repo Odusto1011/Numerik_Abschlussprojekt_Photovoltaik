@@ -188,7 +188,7 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
 
 ## 10. Projektfortschritt
 
-- [X] Arbeitspakete verteilt
+- [ ] Arbeitspakete verteilt
 - [ ] Schnittstellen definiert
 - [ ] Datenquellen festgelegt
 - [ ] AP 1 – Mindestziel erreicht
