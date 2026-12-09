@@ -188,7 +188,7 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
 
 ## 10. Projektfortschritt
 
-- [ ] Arbeitspakete verteilt
+- [X] Arbeitspakete verteilt
 - [ ] Schnittstellen definiert
 - [ ] Datenquellen festgelegt
 - [ ] AP 1 – Mindestziel erreicht
@@ -241,7 +241,7 @@ Grundlage des Projekts ist das Dokument **„Projekt 10 – Photovoltaik: Aufgab
 
 | Mitglied   | Verantwortungsbereich             |
 | ---------- | --------------------------------- |
-| Mitglied 1 | AP 1 – Sonnenstand und Taglänge   |
+| Julian Hrubesch | AP 1 – Sonnenstand und Taglänge   |
 | Mitglied 2 | AP 2 – Tages- und Jahressummen    |
 | Mitglied 3 | AP 3 – Bergschatten und Bewölkung |
 | Mitglied 4 | AP 4 – Mehrere Modulreihen        |
