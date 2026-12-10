@@ -90,4 +90,55 @@ fprintf('Maximum: %.4f Grad an Tag %d\n', delta_max, tag_max);
 fprintf('Minimum: %.4f Grad an Tag %d\n', delta_min, tag_min);
 fprintf('\nAlle Deklinationstests bestanden.\n');
 
+ % ===================================================================
+
+ % Stundenwinkel im Tagesverlauf
+
+ % Zeitverktor mit einer Auflösung von 5 min
+ uhrzeit = 0:5/60:24;
+
+ % Berechnung des Stundenwinkels
+ omega = stundenwinkel(uhrzeit);	
+    
+ % Grafisch darstellen 
+ figure('Name', 'Stundenwinkel', 'Color', 'w');
+
+ plot(uhrzeit, omega, 'b', 'LineWidth', 2);
+
+ hold on;
+
+ % Ausgewählte Uhrzeiten
+ zeitpunkte = [0, 6, 12, 18, 24];
+
+ plot(zeitpunkte, stundenwinkel(zeitpunkte), 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
+
+ % Nulllinie und Mittagslinie
+
+ yline(0, '--k');
+ xline(12, '--k');
+
+ % Achsenbeschriftung
+ xlabel('Sonnenzeit [h]');
+ ylabel('Stundenwinkel [°]');
+ title('Stundenwinkel im Tagesverlauf');
+
+ % Achsengrenzen
+ xlim([0, 24]);
+ ylim([-180, 180]);
+
+ xticks(0:3:24);
+ yticks(-180:45:180);
+
+ grid on;
+ box on;
+ hold off;
+
+ % Numerisch überprüfen Stundenwinkel
+
+ assert(abs(stundenwinkel(12))< toleranz);
+ assert(abs(stundenwinkel(6) + 90) < toleranz);
+ assert(abs(stundenwinkel(18) - 90) < toleranz);
+
+ assert(all(abs(omega) <= 180 + toleranz));
  
+ disp('Alle Stundenwinkeltests bestanden');
