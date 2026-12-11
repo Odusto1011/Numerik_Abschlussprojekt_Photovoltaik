@@ -289,7 +289,7 @@ Die verwendeten Datenquellen werden im Laufe des Projekts ergänzt.
 | ------------------------------ | -------------------------------------------------------- | ---------- |
 | Sonnenstandsformeln            | Originalaufgabe zur Ausrichtung einer Photovoltaikanlage | Vorgegeben |
 | Horizontlinie                  | Noch festzulegen                                         | Offen      |
-| Bewölkungswahrscheinlichkeiten | Noch festzulegen                                         | Offen      |
+| Bewölkungswahrscheinlichkeiten | Dokument vorgegeben von Herrn Schwarzmann                | Offen      |
 | Gemessenes Tagesprofil         | Noch festzulegen                                         | Offen      |
 
 Grundlage des Projekts ist das Dokument **„Projekt 10 – Photovoltaik: Aufgabenstellung“**.
