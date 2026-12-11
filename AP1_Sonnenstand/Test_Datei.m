@@ -456,3 +456,47 @@ disp('Alle Sonnenuntergangstests bestanden.');
 assert(all(abs(t_auf + t_unten -24) < toleranz));
 
 disp('Symmetrieprüfung bestanden');
+
+%% Taglänge im Jahresverlauf
+
+% Tageslänge für alle 365 Tage
+
+t_tag = t_unten - t_auf;
+
+% Grafische Darstellung
+
+figure('Name', 'Taglänge', 'Color', 'w')
+
+plot(Tage, t_tag, 'b', 'LineWidth', 2);
+
+hold on;
+
+% Stichtage markieren
+
+plot(stichtage, t_tag(stichtage), 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
+
+% Referenzlinie für die Tagnachtgleiche
+
+yline(12, '--k', '12 Stunden');
+
+% Achsenbeschriftung
+
+xlabel('Tag des Jahres');
+ylabel('Taglänge [h]');
+title('Taglänge im Jahresverlauf');
+
+xlim([0, 365]);
+ylim([6, 18]);
+
+grid on;
+box on;
+hold off;
+
+% Kürzesten und längstentag bestimmen
+
+[t_min_tageslaenge, tag_min_tageslaenge] = min(t_tag);
+[t_max_tageslaenge, tag_max_tageslaenge] = max(t_tag);
+
+fprintf('Kürzester Tag: %.4f h an Tag %d\n', t_min_tageslaenge, tag_min_tageslaenge);
+
+fprintf('Längster Tag: %.4f h an Tag %d\n', t_max_tageslaenge, tag_max_tageslaenge);

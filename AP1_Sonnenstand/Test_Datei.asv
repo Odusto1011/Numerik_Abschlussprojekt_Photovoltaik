@@ -379,38 +379,38 @@ disp('Alle Sonnenaufgangstests bestanden.');
 
 % Speicher für die Ergebnisse speichern
 
-t_inten = zeros(size(Tage));
+t_unten = zeros(size(Tage));
 
 % Sonnenaufgang für jeden Tag berechnen
 
 for i = 1:length(Tage)
-    t_(i) = sonnenaufgang(Tage(i));
+    t_unten(i) = sonnenuntergang(Tage(i));
 end
 
 % Grafische Darstellung
 
-figure('Name', 'Sonnenaufgang', 'Color', 'w');
+figure('Name', 'Sonnenuntergang', 'Color', 'w');
 
-plot(Tage, t_auf, 'b', 'LineWidth', 2);
+plot(Tage, t_unten, 'b', 'LineWidth', 2);
 
 hold on;
 
-plot(stichtage, t_auf(stichtage), 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
+plot(stichtage, t_unten(stichtage), 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
 
 % Referenzlinie für die Tag und Nacht gleiche
 
-yline(6, '--k', '06:00');
+yline(18, '--k', '18:00');
 
 % Achsenbeschriftung
 
 xlabel('Tag des Jahres');
-ylabel('Sonnenaufgang [h]');
-title('Sonnenaufgang im Jahresverlauf');
+ylabel('Sonnenuntergang [h]');
+title('Sonnenuntergang im Jahresverlauf');
 
 xlim([1, 365]);
-ylim([3, 9]);
+ylim([15, 21]);
 
-yticks([3:9]);
+yticks([15:21]);
 
 grid on;
 box on;
@@ -418,37 +418,51 @@ hold off;
 
 % Frühester und spätester Sonnenaufgang
 
-[t_min, tag_min] = min(t_auf);
-[t_max, tag_max] = max(t_auf);
+[t_min_unter, tag_min_unter] = min(t_unten);
+[t_max_unter, tag_max_unter] = max(t_unten);
 
-fprintf('Frühester Sonnenaufgang: %.4f h an Tag %d\n', ...
-    t_min, tag_min);
+fprintf('Frühester Sonnenuntergang: %.4f h an Tag %d\n', ...
+    t_min_unter, tag_min_unter);
 
-fprintf('Spätester Sonnenaufgang: %.4f h an Tag %d\n', ...
-    t_max, tag_max);
+fprintf('Spätester Sonnenuntergang: %.4f h an Tag %d\n', ...
+    t_max_unter, tag_max_unter);
 
 % Numerische Überprüfung
 
-assert(abs(sonnenaufgang(81) - 6) < toleranz);
+assert(abs(sonnenuntergang(81) - 18) < toleranz);
 
 % Sonnenaufgang früher im Sommer als im Winter
 
-assert(sonnenaufgang(172) < sonnenaufgang(355));
+assert(sonnenuntergang(172) > sonnenuntergang(355));
 
 % Überprüfung des Zeitintervalls
 
-assert(all(t_auf > 0 & t_auf < 12));
+assert(all(t_unten > 12 & t_unten < 24));
 
 % Berechnung aller Sonnenaufgänge der 365 Tage
 
-abweichung_sonnenaufgang = abs(hoehenwinkel(Tage, t_auf));
+abweichung_sonnenuntergang = abs(hoehenwinkel(Tage, t_unten));
 
 % Spätesten Sonnenaufgang berechnen
 
-max_abweichung_sonnenaufgang = max(abweichung_sonnenaufgang);
+max_abweichung_sonnenuntergang = max(abweichung_sonnenuntergang);
 
-assert(max_abweichung_sonnenaufgang < toleranz);
+assert(max_abweichung_sonnenuntergang < toleranz);
 
-fprintf('Maximale Abweichung des Sonnenaufgangs: %.4e Grad\n', max_abweichung_sonnenaufgang);
+fprintf('Maximale Abweichung des Sonnenuntergangs: %.4e Grad\n', max_abweichung_sonnenuntergang);
 
-disp('Alle Sonnenaufgangstests bestanden.');
+disp('Alle Sonnenuntergangstests bestanden.');
+
+assert(all(abs(t_auf + t_unten -24) < toleranz));
+
+disp('Symmetrieprüfung bestanden');
+
+%% Taglänge im Jahresverlauf
+
+% Tageslänge für alle 365 Tage
+
+t_tag = t_unten - t_auf;
+
+% Grafische Darstellung
+
+figure('Name', '')
