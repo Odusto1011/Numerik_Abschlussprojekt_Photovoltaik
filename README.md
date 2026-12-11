@@ -196,7 +196,7 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [x] Stundenwinkel berechnen
   - [x] Standortparameter für Innsbruck definieren
   - [x] Höhenwinkel berechnen
-  - [ ] Azimutwinkel berechnen
+  - [X] Azimutwinkel berechnen
   - [ ] Sonnenaufgang mittels `fzero` bestimmen
   - [ ] Sonnenuntergang mittels `fzero` bestimmen
   - [ ] Taglänge im Jahresverlauf berechnen
