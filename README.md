@@ -191,10 +191,67 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
 - [ ] Arbeitspakete verteilt
 - [ ] Schnittstellen definiert
 - [ ] Datenquellen festgelegt
-- [ ] AP 1 – Mindestziel erreicht
-- [ ] AP 2 – Mindestziel erreicht
-- [ ] AP 3 – Mindestziel erreicht
-- [ ] AP 4 – Mindestziel erreicht
+- [ ] **AP 1 – Sonnenstand und Taglänge**
+  - [x] Deklination berechnen
+  - [x] Stundenwinkel berechnen
+  - [x] Standortparameter für Innsbruck definieren
+  - [x] Höhenwinkel berechnen
+  - [ ] Azimutwinkel berechnen
+  - [ ] Sonnenaufgang mittels `fzero` bestimmen
+  - [ ] Sonnenuntergang mittels `fzero` bestimmen
+  - [ ] Taglänge im Jahresverlauf berechnen
+  - [ ] Sonnenvektor erstellen
+  - [ ] Modulnormalenvektor erstellen
+  - [ ] Leistungsfunktion implementieren
+  - [ ] Diagramme erstellen
+  - [ ] Ergebnisse mit Referenzwerten vergleichen
+  - [ ] Funktionen vollständig testen und dokumentieren
+
+- [ ] **AP 2 – Tages- und Jahressummen**
+  - [ ] Numerische Integration mittels `integral` und `trapz`
+  - [ ] Tagesenergie horizontaler Module berechnen
+  - [ ] Tagesenergie vertikaler Südmodule berechnen
+  - [ ] Tagesenergie an den vier Stichtagen vergleichen
+  - [ ] Schrittweitenstudie durchführen (Genauigkeit 0,1 %)
+  - [ ] Jahresenergie berechnen
+  - [ ] Modulneigung und Azimut mittels `fminsearch` optimieren
+  - [ ] Einachsige Nachführung implementieren
+  - [ ] Zweiachsige Nachführung implementieren
+  - [ ] Erträge verschiedener Ausrichtungen vergleichen
+  - [ ] Diagramme erstellen
+  - [ ] Funktionen vollständig testen und dokumentieren
+
+- [ ] **AP 3 – Bergschatten und Bewölkung**
+  - [ ] Genauen Anlagenstandort festlegen
+  - [ ] Horizontdaten für Innsbruck beschaffen
+  - [ ] Horizontprofil in 10°-Schritten erstellen
+  - [ ] Horizontprofil interpolieren
+  - [ ] Bergverschattung implementieren
+  - [ ] Jahresertrag mit und ohne Bergverschattung vergleichen
+  - [ ] Monatliche Bewölkungswahrscheinlichkeiten beschaffen
+  - [ ] Statistisches Bewölkungsmodell implementieren
+  - [ ] Monte-Carlo-Simulation mit 500 Jahren durchführen
+  - [ ] Simulationsergebnisse statistisch auswerten
+  - [ ] Modulausrichtung unter realistischen Bedingungen optimieren
+  - [ ] Einfluss auf die Nachführung untersuchen
+  - [ ] Diagramme erstellen
+  - [ ] Funktionen vollständig testen und dokumentieren
+
+- [ ] **AP 4 – Mehrere Modulreihen**
+  - [ ] Geometrisches Modell der Modulreihen erstellen
+  - [ ] Modulabmessungen und Reihenabstände definieren
+  - [ ] Gegenseitige Reihenverschattung berechnen
+  - [ ] Verschattungsmodell implementieren
+  - [ ] Energieertrag pro Modulfläche berechnen
+  - [ ] Energieertrag pro Grundfläche berechnen
+  - [ ] Einfluss des Reihenabstands untersuchen
+  - [ ] Nebenbedingungen der Optimierung definieren
+  - [ ] Modulneigung und Reihenabstand mittels `fmincon` optimieren
+  - [ ] Gemessenes oder veröffentlichtes Tagesprofil beschaffen
+  - [ ] Modellanpassung mittels `lsqcurvefit` durchführen
+  - [ ] Modell mit Messdaten vergleichen
+  - [ ] Diagramme erstellen
+  - [ ] Funktionen vollständig testen und dokumentieren
 - [ ] Gemeinsames Hauptskript lauffähig
 - [ ] Alle Arbeitspakete vollständig umgesetzt
 - [ ] Numerische Fehleranalyse abgeschlossen
