@@ -275,4 +275,29 @@ hold off;
 
 % Numerische Überprüfung
 
-assert(abs(azimut(172, 12)))
+% Sonnenmittag
+
+assert(abs(azimut(172, 12) - 180) < toleranz);
+assert(abs(azimut(355, 12) - 180) < toleranz);
+
+% Tag und Nacht gleiche
+
+assert(abs(azimut(81, 6) - 90) < toleranz);
+assert(abs(azimut(81, 18) - 270) < toleranz);
+
+% Überprüfung des Wertebereichs
+
+assert(all(A_sommer >= 0 & A_sommer <= 360));
+assert(all(A_winter >= 0 & A_winter <= 360));
+
+% Symmetrie um Sonnenmittag
+
+assert(abs(azimut(172, 9) + azimut(172, 15) - 360) < toleranz);
+
+disp('Alle Azimuttests bestanden');
+
+%% Sonnenaufgang im Jahresverlauf
+
+% Speicher für die Ergebnisse speichern
+
+t_auf = zero(sizr(tage));

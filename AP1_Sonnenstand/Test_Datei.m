@@ -295,3 +295,82 @@ assert(all(A_winter >= 0 & A_winter <= 360));
 assert(abs(azimut(172, 9) + azimut(172, 15) - 360) < toleranz);
 
 disp('Alle Azimuttests bestanden');
+
+%% Sonnenaufgang im Jahresverlauf
+
+% Speicher für die Ergebnisse speichern
+
+t_auf = zeros(size(Tage));
+
+% Sonnenaufgang für jeden Tag berechnen
+
+for i = 1:length(Tage)
+    t_auf(i) = sonnenaufgang(Tage(i));
+end
+
+% Grafische Darstellung
+
+figure('Name', 'Sonnenaufgang', 'Color', 'w');
+
+plot(Tage, t_auf, 'b', 'LineWidth', 2);
+
+hold on;
+
+plot(stichtage, t_auf(stichtage), 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
+
+% Referenzlinie für die Tag und Nacht gleiche
+
+yline(6, '--k', '06:00');
+
+% Achsenbeschriftung
+
+xlabel('Tag des Jahres');
+ylabel('Sonnenaufgang [h]');
+title('Sonnenaufgang im Jahresverlauf');
+
+xlim([1, 365]);
+ylim([3, 9]);
+
+yticks([3:9]);
+
+grid on;
+box on;
+hold off;
+
+% Frühester und spätester Sonnenaufgang
+
+[t_min, tag_min] = min(t_auf);
+[t_max, tag_max] = max(t_auf);
+
+fprintf('Frühester Sonnenaufgang: %.4f h an Tag %d\n', ...
+    t_min, tag_min);
+
+fprintf('Spätester Sonnenaufgang: %.4f h an Tag %d\n', ...
+    t_max, tag_max);
+
+% Numerische Überprüfung
+
+assert(abs(sonnenaufgang(81) - 6) < toleranz);
+
+% Sonnenaufgang früher im Sommer als im Winter
+
+assert(sonnenaufgang(172) < sonnenaufgang(355));
+
+% Überprüfung des Zeitintervalls
+
+assert(all(t_auf > 0 & t_auf < 12));
+
+% Berechnung aller Sonnenaufgänge der 365 Tage
+
+abweichung_sonnenaufgang = abs(hoehenwinkel(Tage, t_auf));
+
+% Spätesten Sonnenaufgang berechnen
+
+max_abweichung_sonnenaufgang = max(abweichung_sonnenaufgang);
+
+assert(max_abweichung_sonnenaufgang < toleranz);
+
+fprintf('Maximale Abweichung des Sonnenaufgangs: %.4e Grad\n', max_abweichung_sonnenaufgang);
+
+disp('Alle Sonnenaufgangstests bestanden.');
+
