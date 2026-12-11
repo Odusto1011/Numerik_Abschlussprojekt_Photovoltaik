@@ -1,5 +1,7 @@
 % Numerik Abschlussprojekt - Photovoltaik
+
 % AP1 - Sonnenstand und Tageslänge
+
 % Berechnung und Überprüfung der Deklination
 
 clear;
@@ -90,7 +92,8 @@ fprintf('Maximum: %.4f Grad an Tag %d\n', delta_max, tag_max);
 fprintf('Minimum: %.4f Grad an Tag %d\n', delta_min, tag_min);
 fprintf('\nAlle Deklinationstests bestanden.\n');
 
- % ===================================================================
+%% 
+
 
  % Stundenwinkel im Tagesverlauf
 
@@ -144,7 +147,8 @@ fprintf('\nAlle Deklinationstests bestanden.\n');
  disp('Alle Stundenwinkeltests bestanden');
 
 
- % ==================================================================
+%% 
+
 
  % Höhenwinkel im Tagesverlauf
 
@@ -217,3 +221,77 @@ assert(hoehenwinkel(172, 0) < 0);
 assert(abs(hoehenwinkel(172, 9) - hoehenwinkel(172, 15)) < toleranz),
 
 disp('Alle Höhenwinkeltests bestanden');
+
+
+%% Azimutwinkel im Tagesverlauf
+
+
+% Berechnung der Azimutwinkel
+
+A_frueling = azimut(stichtage(1), uhrzeit);
+A_sommer = azimut(stichtage(2), uhrzeit);
+A_herbst = azimut(stichtage(3), uhrzeit);
+A_winter = azimut(stichtage(4), uhrzeit);
+
+% Grafische Darstellung
+
+figure('Name', 'Azimutwinkel', 'Color', 'w');
+
+hold on;
+
+plot(uhrzeit, A_frueling, 'g', 'LineWidth', 2);
+plot(uhrzeit, A_sommer, 'm', 'LineWidth', 2);
+plot(uhrzeit, A_herbst, 'b', 'LineWidth', 2);
+plot(uhrzeit, A_winter, 'r', 'LineWidth', 2);
+
+% Himmelsrichtungen markieren
+
+yline(90, '--k', 'Osten');
+yline(180, '--k', 'Süden');
+yline(270, '--k', 'Westen');
+yline(360, '--k', 'Norden');
+
+xline(12, '--k', 'Mittag');
+
+% Achsenbeschriftung
+
+xlabel('Sonnenzeit [h]');
+ylabel('Azimutwinkel [°]');
+title('Azimutwinkel im Tagesverlauf');
+
+xlim([0, 24]);
+ylim([0, 360]);
+
+xticks(0:3:24);
+yticks(0:45:360);
+
+legend('21. März', '21. Juni', ...
+    '21. September', '21. Dezember', ...
+    'Location', 'best');
+
+grid on;
+box on;
+hold off;
+
+% Numerische Überprüfung
+
+% Sonnenmittag
+
+assert(abs(azimut(172, 12) - 180) < toleranz);
+assert(abs(azimut(355, 12) - 180) < toleranz);
+
+% Tag und Nacht gleiche
+
+assert(abs(azimut(81, 6) - 90) < toleranz);
+assert(abs(azimut(81, 18) - 270) < toleranz);
+
+% Überprüfung des Wertebereichs
+
+assert(all(A_sommer >= 0 & A_sommer <= 360));
+assert(all(A_winter >= 0 & A_winter <= 360));
+
+% Symmetrie um Sonnenmittag
+
+assert(abs(azimut(172, 9) + azimut(172, 15) - 360) < toleranz);
+
+disp('Alle Azimuttests bestanden');
