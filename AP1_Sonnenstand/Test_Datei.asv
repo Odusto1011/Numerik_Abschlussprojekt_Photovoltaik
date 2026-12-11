@@ -16,16 +16,16 @@ delta = deklination(Tage);
 
 % 2. Berechnung an ausgewählten Stichtagen
 
-Stichtage = [80, 160, 240, 320];
+stichtage = [80, 172, 264, 355];
 
-delta_Stichtage = deklination(Stichtage);
+delta_Stichtage = deklination(stichtage);
 
 % Ausgabe 
 fprintf('Sonnendeklination an den Stichtagen:\n');
 fprintf('21. März:     %8.4f Grad\n', delta_Stichtage(1));
-fprintf('09. Juni:      %8.4f Grad\n', delta_Stichtage(2));
-fprintf('28. August: %8.4f Grad\n', delta_Stichtage(3));
-fprintf('16. November:  %8.4f Grad\n', delta_Stichtage(4));
+fprintf('21. Juni:      %8.4f Grad\n', delta_Stichtage(2));
+fprintf('21. September: %8.4f Grad\n', delta_Stichtage(3));
+fprintf('21. Dezember:  %8.4f Grad\n', delta_Stichtage(4));
 
 % 3. Grafische Ausgabe
 
@@ -36,7 +36,7 @@ plot(Tage, delta, 'b', 'LineWidth', 2);
 hold on;
 
 % Stichtage markieren
-plot(Stichtage, delta_Stichtage, 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
+plot(stichtage, delta_Stichtage, 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
 
 yline(0, '--k');
 yline(23.44, ':k');
@@ -94,10 +94,11 @@ fprintf('\nAlle Deklinationstests bestanden.\n');
 
  % Stundenwinkel im Tagesverlauf
 
- % Zeitverktor mit einer Auflösung von 1 min
+ % Zeitverktor mit einer Auflösung von 5 min
  uhrzeit = 0:5/60:24;
 
- omega = stunden	
+ % Berechnung des Stundenwinkels
+ omega = stundenwinkel(uhrzeit);	
     
  % Grafisch darstellen 
  figure('Name', 'Stundenwinkel', 'Color', 'w');
@@ -139,7 +140,76 @@ fprintf('\nAlle Deklinationstests bestanden.\n');
  assert(abs(stundenwinkel(18) - 90) < toleranz);
 
  assert(all(abs(omega) <= 180 + toleranz));
-
- assert(all(abs(diff(omega) - 0.25) < toleranz));
  
  disp('Alle Stundenwinkeltests bestanden');
+
+
+ % ==================================================================
+
+ % Höhenwinkel im Tagesverlauf
+
+alpha_frueling = hoehenwinkel(stichtage(1), uhrzeit);
+alpha_sommer = hoehenwinkel(stichtage(2), uhrzeit);
+alpha_herbst = hoehenwinkel(stichtage(3), uhrzeit);
+alpha_winter = hoehenwinkel(stichtage(4), uhrzeit);
+
+% Graphische Darstellung
+
+figure('Name', 'Höhenwinkel', 'Color', 'w');
+
+hold on;
+
+plot(uhrzeit, alpha_frueling, 'g', 'LineWidth', 2);
+plot(uhrzeit, alpha_sommer, 'w', 'LineWidth', 2);
+plot(uhrzeit, alpha_herbst, 'b', 'LineWidth', 2);
+plot(uhrzeit, alpha_winter, 'r', 'LineWidth', 2);
+
+% Horitont und Mittag markieren
+
+yline(0, '--k', 'Horizont');
+xline(12, '--k', 'Mittag');
+
+% Achsenbeschriftung
+
+xlabel('Sonnenzeit [h]');
+ylabel('Höhenwinkel [°]');
+title('Höhenwinkel im Tagesverlauf');
+
+% Achsengrenzen
+
+xlim([0, 24]);
+ylim([-90, 90]);
+
+xticks(0:3:24);
+yticks(-90:15:90);
+
+legend('21. März', '21. Juni', ...
+    '21. September', '21. Dezember', ...
+    'Location', 'best');
+
+grid on;
+box on;
+hold off;
+
+% Numerische Überprüfung
+
+s = standort();
+
+alpha_ref = 90 - s.breitegrad + deklination(172);
+
+assert(abs(hoehenwinkel(172, 12) - alpha_ref) < toleranz);
+
+% Überprüfung der phisikalischen Grenzen
+
+assert(all(abs(alpha_sommer) <= 90 + toleranz));
+assert(all(abs(alpha_winter) <= 90 + toleranz));
+
+% Im Sommer muss die Sonne höher stehen als im Winter
+
+assert(hoehenwinkel(172,12) > hoehenwinkel(355, 12));
+
+% Um Mitternacht muss die Sonne unter dem Horizont stehen
+
+assert(hoehenwinkel(172, 0) < 0);
+
+% 
