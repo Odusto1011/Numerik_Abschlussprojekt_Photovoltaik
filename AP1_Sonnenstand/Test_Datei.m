@@ -374,3 +374,85 @@ fprintf('Maximale Abweichung des Sonnenaufgangs: %.4e Grad\n', max_abweichung_so
 
 disp('Alle Sonnenaufgangstests bestanden.');
 
+%% Sonnenuntergang im Jahresverlauf
+
+
+% Speicher für die Ergebnisse speichern
+
+t_unten = zeros(size(Tage));
+
+% Sonnenaufgang für jeden Tag berechnen
+
+for i = 1:length(Tage)
+    t_unten(i) = sonnenuntergang(Tage(i));
+end
+
+% Grafische Darstellung
+
+figure('Name', 'Sonnenuntergang', 'Color', 'w');
+
+plot(Tage, t_unten, 'b', 'LineWidth', 2);
+
+hold on;
+
+plot(stichtage, t_unten(stichtage), 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
+
+% Referenzlinie für die Tag und Nacht gleiche
+
+yline(18, '--k', '18:00');
+
+% Achsenbeschriftung
+
+xlabel('Tag des Jahres');
+ylabel('Sonnenuntergang [h]');
+title('Sonnenuntergang im Jahresverlauf');
+
+xlim([1, 365]);
+ylim([15, 21]);
+
+yticks([15:21]);
+
+grid on;
+box on;
+hold off;
+
+% Frühester und spätester Sonnenaufgang
+
+[t_min_unter, tag_min_unter] = min(t_unten);
+[t_max_unter, tag_max_unter] = max(t_unten);
+
+fprintf('Frühester Sonnenuntergang: %.4f h an Tag %d\n', ...
+    t_min_unter, tag_min_unter);
+
+fprintf('Spätester Sonnenuntergang: %.4f h an Tag %d\n', ...
+    t_max_unter, tag_max_unter);
+
+% Numerische Überprüfung
+
+assert(abs(sonnenuntergang(81) - 18) < toleranz);
+
+% Sonnenaufgang früher im Sommer als im Winter
+
+assert(sonnenuntergang(172) > sonnenuntergang(355));
+
+% Überprüfung des Zeitintervalls
+
+assert(all(t_unten > 12 & t_unten < 24));
+
+% Berechnung aller Sonnenaufgänge der 365 Tage
+
+abweichung_sonnenuntergang = abs(hoehenwinkel(Tage, t_unten));
+
+% Spätesten Sonnenaufgang berechnen
+
+max_abweichung_sonnenuntergang = max(abweichung_sonnenuntergang);
+
+assert(max_abweichung_sonnenuntergang < toleranz);
+
+fprintf('Maximale Abweichung des Sonnenuntergangs: %.4e Grad\n', max_abweichung_sonnenuntergang);
+
+disp('Alle Sonnenuntergangstests bestanden.');
+
+assert(all(abs(t_auf + t_unten -24) < toleranz));
+
+disp('Symmetrieprüfung bestanden');
