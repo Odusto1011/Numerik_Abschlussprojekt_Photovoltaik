@@ -198,8 +198,8 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [x] Höhenwinkel berechnen
   - [X] Azimutwinkel berechnen
   - [X] Sonnenaufgang mittels `fzero` bestimmen
-  - [ ] Sonnenuntergang mittels `fzero` bestimmen
-  - [ ] Taglänge im Jahresverlauf berechnen
+  - [X] Sonnenuntergang mittels `fzero` bestimmen
+  - [X] Taglänge im Jahresverlauf berechnen
   - [ ] Sonnenvektor erstellen
   - [ ] Modulnormalenvektor erstellen
   - [ ] Leistungsfunktion implementieren
