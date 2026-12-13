@@ -643,3 +643,113 @@ max_abweichung = max(abs(laengen - 1));
 fprintf('Maximale Abweichung: %.4e\n', max_abweichung);
 
 disp('Alle Sonnenvektortests bestanden');
+
+%% Modulnormalenvektor
+
+% Verschiedene Modulausrichtung definieren
+
+n_horizontal = normalenvektor(0,180);
+n_sued = normalenvektor(35, 180);
+n_ost = normalenvektor(35, 90);
+n_west = normalenvektor(35, 270);
+n_vertikal = normalenvektor(90, 180);
+
+% Grafische Darstellung
+
+figure('Name', 'Modulnormalenvektor', 'Color', 'w');
+
+hold on;
+
+% Horizontales Modul
+
+quiver3(0, 0, 0, n_horizontal(1), n_horizontal(2), n_horizontal(3), 0, 'k', 'LineWidth', 2);
+
+% Modul Richtung Süd
+
+quiver3(0, 0, 0, n_sued(1), n_sued(2), n_sued(3), 0, 'r', 'LineWidth', 2);
+
+% Modul Richtung Osten
+
+quiver3(0, 0, 0, n_ost(1), n_ost(2), n_ost(3), 0, 'g', 'LineWidth', 2);
+
+% Modul Richtung Westen
+
+quiver3(0, 0, 0, n_west(1), n_west(2), n_west(3), 0, 'b', 'LineWidth', 2);
+
+% Vertikales Modul Richtung Süden
+
+quiver3(0, 0, 0, n_vertikal(1), n_vertikal(2), n_vertikal(3), 0, 'm', 'LineWidth', 2);
+
+% Achsenbeschriftung
+
+xlabel('x - Osten');
+ylabel('y - Norden');
+zlabel('z - Oben');
+title('Modulnormalenvektoren');
+
+legend('Horizontal', '35 Grad Süd', '35 Grad Ost', '35 Grad West', ...
+    'Vertikal Süd', 'Location', 'best');
+
+% Achsenskalierung
+
+axis equal;
+
+xlim([-1, 1]);
+ylim([-1, 1]);
+zlim([0, 1]);
+
+view(3);
+
+grid on;
+box on;
+hold off;
+
+% Numerische Überprüfung des Modulnormalvektors
+
+% Horizontales Modul
+
+assert(norm(normalenvektor(0, 180) - [0; 0; 1]) < toleranz);
+
+% Vertikales Modul Süden
+
+assert(norm(normalenvektor(90, 180) - [0; -1; 0]) < toleranz);
+
+% Vertikales Modul Osten
+
+assert(norm(normalenvektor(90, 90) - [1; 0; 0]) < toleranz);
+
+% Vertikales Modul Westen
+
+assert(norm(normalenvektor(90, 270) - [-1; 0; 0]) < toleranz);
+
+% Azimutunabhängigkeit bei horizontalem Modul
+
+assert(norm(normalenvektor(0, 90) - normalenvektor(0, 180)) < toleranz);
+
+% Verschiedene Modulneigungen überprüfen
+
+Neigungen = 0:90;
+
+n_test = normalenvektor(Neigungen, 180);
+
+% Länge aller Normalenvektoren berechnen
+
+laengen_n = vecnorm(n_test, 2, 1);
+
+assert(all(abs(laengen_n - 1) < toleranz));
+
+% Maximale Abweichung von der Einheitslänge
+
+max_abweichung_n = max(abs(laengen_n - 1));
+
+fprintf('Maximale Abweichung: %.4e\n', max_abweichung_n);
+
+% Überprüfunf mehrerer Azimutwinkel
+
+n_test_azimut = normalenvektor(35, 0:360);
+
+assert(isequal(size(n_test_azimut), [3, 361]));
+
+assert(all(abs(vecnorm(n_test_azimut, 2, 1) - 1) < toleranz));
+
+disp('Alle Modulnormalenvektortests bestanden');
