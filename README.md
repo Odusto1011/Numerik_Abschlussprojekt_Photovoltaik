@@ -201,8 +201,8 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [X] Sonnenuntergang mittels `fzero` bestimmen
   - [X] Taglänge im Jahresverlauf berechnen
   - [X] Sonnenvektor erstellen
-  - [ ] Modulnormalenvektor erstellen
-  - [ ] Leistungsfunktion implementieren
+  - [X] Modulnormalenvektor erstellen
+  - [X] Leistungsfunktion implementieren
   - [ ] Diagramme erstellen
   - [ ] Ergebnisse mit Referenzwerten vergleichen
   - [ ] Funktionen vollständig testen und dokumentieren
@@ -298,7 +298,7 @@ Grundlage des Projekts ist das Dokument **„Projekt 10 – Photovoltaik: Aufgab
 
 | Mitglied   | Verantwortungsbereich             |
 | ---------- | --------------------------------- |
-| Julian Hrubesch | AP 1 – Sonnenstand und Taglänge   |
+| Tobias Schranzhofer | AP 1 – Sonnenstand und Tageslänge   |
 | Mitglied 2 | AP 2 – Tages- und Jahressummen    |
 | Mitglied 3 | AP 3 – Bergschatten und Bewölkung |
 | Mitglied 4 | AP 4 – Mehrere Modulreihen        |
