@@ -515,4 +515,124 @@ fill([Tage, fliplr(Tage)], [t_auf, fliplr(t_unten)], 'y', 'FaceAlpha', 0.2, 'Edg
 
 plot(Tage, t_auf, 'Color', [0.85, 0.4, 0], 'LineWidth',2);
 
-plot(Tage, t_unten, )
+plot(Tage, t_unten, 'b', 'LineWidth', 2);
+
+% Sonnenmittag
+
+yline(12, '--k', 'Sonnenmittag');
+
+xlabel('Tag des Jahres');
+ylabel('Sonnenzeit [h]');
+title('Sonnenzeiten im Jahresverlauf');
+
+legend('Tageslicht', 'Sonnenaufgang', 'Sonnenuntergang', 'Location', 'best');
+
+xlim([1, 365]);
+ylim([0, 24]);
+
+yticks(0:2:24);
+
+grid on;
+box on;
+hold off;
+
+%% Sonnenvektor im Tagesverlauf
+
+% Sonnenvektoren für die Stichtage berechnen
+
+s_fruehling = sonnenvektor(stichtage(1), uhrzeit);
+s_sommer = sonnenvektor(stichtage(2), uhrzeit);
+s_herbst = sonnenvektor(stichtage(3), uhrzeit);
+s_winter = sonnenvektor(stichtage(4), uhrzeit);
+
+% Grafische Darstellung
+
+figure('Name', 'Sonnenvektor', 'Color', 'w');
+
+hold on;
+
+% Sonnenbahnen oberhalb des Horizonts darstellen
+
+idx = s_fruehling(3,:) >= 0;
+
+plot3(s_fruehling(1, idx), s_fruehling(2, idx), s_fruehling(3, idx), 'g', 'LineWidth', 2);
+
+idx = s_sommer(3,:) >= 0;
+
+plot3(s_sommer(1, idx), s_sommer(2, idx), s_sommer(3, idx), 'r', 'LineWidth', 2);
+
+idx = s_herbst(3,:) >= 0;
+
+plot3(s_herbst(1, idx), s_herbst(2, idx), s_herbst(3, idx), 'm', 'LineWidth', 2);
+
+idx = s_winter(3,:) >= 0;
+
+plot3(s_winter(1, idx), s_winter(2, idx), s_winter(3, idx), 'b', 'LineWidth', 2);
+
+% Horitont als Einheitskreis darstellen
+
+winkel = 0:1:360;
+
+plot3(cosd(winkel), sind(winkel), zeros(size(winkel)), '--k');
+
+% Achsenbeschriftung
+
+xlabel('x - Osten');
+ylabel('y - Nord');
+zlabel('z - Oben');
+
+title('Sonnenbahn');
+
+legend('21. März', '21.Juni', '21.September', '21. Dezember', ...
+    'Horizont', 'Location', 'best');
+
+% Achsenskalierung
+
+axis equal;
+
+xlim([-1, 1]);
+ylim([-1, 1]);
+zlim([0, 1]);
+
+view(3);
+
+frid on;
+box on;
+hold off;
+
+% Numerische Überprüfung des Sonnenvektors
+
+% Sonnevektor muss ein Einheitsvektor sein
+
+assert(abs(norm(sonnenvektor(172, 12)) - 1) < toleranz);
+
+% Länge aller Sonnenvektoren überprüfen
+
+laengen = vecnorm(s_sommer, 2, 1);
+
+assert(all(abs(laengen - 1) < toleranz));
+
+% Sonnenaufgang im Osten bei Tagundnachtgleiche
+
+assert(norm(sonnenvektor(81, 6) - [1; 0; 0]) < toleranz);
+
+% Sonnenuntergang im Westen bei Tagundnachtgleiche
+
+assert(norm(sonnenvektor(81, 18) + [-1; 0; 0]) < toleranz);
+
+% Sonne mittags im Süden
+
+s_mittag = sonnenvektor(172, 12);
+
+assert(abs(s_mittag(1)) < toleranz);
+
+assert(s_mittag(2) < 0);
+
+assert(s_mittag(3) < 0);
+
+% Sonne um Mitternacht unterhalb des Horizonts
+
+s_nacht = sonnenvektor(172, 0);
+
+assert(s_nacht(3) < 0);
+
