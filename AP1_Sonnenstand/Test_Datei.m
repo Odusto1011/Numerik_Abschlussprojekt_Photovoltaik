@@ -500,3 +500,38 @@ hold off;
 fprintf('Kürzester Tag: %.4f h an Tag %d\n', t_min_tageslaenge, tag_min_tageslaenge);
 
 fprintf('Längster Tag: %.4f h an Tag %d\n', t_max_tageslaenge, tag_max_tageslaenge);
+
+% Gemeinsame Darstellung der Sonnenzeiten
+
+figure('Name', 'Sonnenzeiten', 'Color', 'w');
+
+hold on;
+
+% Fläche zwischen Sonnenauf- und  Sonnenuntergang
+
+fill([Tage, fliplr(Tage)], [t_auf, fliplr(t_unten)], 'y', 'FaceAlpha', 0.2, 'EdgeColor','none');
+
+% Sonnenauf und Sonnenuntergang
+
+plot(Tage, t_auf, 'Color', [0.85, 0.4, 0], 'LineWidth',2);
+
+plot(Tage, t_unten, 'b', 'LineWidth', 2);
+
+% Sonnenmittag
+
+yline(12, '--k', 'Sonnenmittag');
+
+xlabel('Tag des Jahres');
+ylabel('Sonnenzeit [h]');
+title('Sonnenzeiten im Jahresverlauf');
+
+legend('Tageslicht', 'Sonnenaufgang', 'Sonnenuntergang', 'Location', 'best');
+
+xlim([1, 365]);
+ylim([0, 24]);
+
+yticks(0:2:24);
+
+grid on;
+box on;
+hold off;
