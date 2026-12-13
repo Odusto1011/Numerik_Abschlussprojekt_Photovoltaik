@@ -200,7 +200,7 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [X] Sonnenaufgang mittels `fzero` bestimmen
   - [X] Sonnenuntergang mittels `fzero` bestimmen
   - [X] Taglänge im Jahresverlauf berechnen
-  - [ ] Sonnenvektor erstellen
+  - [X] Sonnenvektor erstellen
   - [ ] Modulnormalenvektor erstellen
   - [ ] Leistungsfunktion implementieren
   - [ ] Diagramme erstellen
