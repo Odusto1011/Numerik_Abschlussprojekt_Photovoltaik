@@ -164,9 +164,9 @@ figure('Name', 'Höhenwinkel', 'Color', 'w');
 hold on;
 
 plot(uhrzeit, alpha_frueling, 'g', 'LineWidth', 2);
-plot(uhrzeit, alpha_sommer, 'm', 'LineWidth', 2);
-plot(uhrzeit, alpha_herbst, 'b', 'LineWidth', 2);
-plot(uhrzeit, alpha_winter, 'r', 'LineWidth', 2);
+plot(uhrzeit, alpha_sommer, 'r', 'LineWidth', 2);
+plot(uhrzeit, alpha_herbst, 'm', 'LineWidth', 2);
+plot(uhrzeit, alpha_winter, 'b', 'LineWidth', 2);
 
 % Horitont und Mittag markieren
 
@@ -218,7 +218,7 @@ assert(hoehenwinkel(172, 0) < 0);
 
 % Sammetrie um Sonnenmittag
 
-assert(abs(hoehenwinkel(172, 9) - hoehenwinkel(172, 15)) < toleranz),
+assert(abs(hoehenwinkel(172, 9) - hoehenwinkel(172, 15)) < toleranz);
 
 disp('Alle Höhenwinkeltests bestanden');
 
@@ -240,9 +240,9 @@ figure('Name', 'Azimutwinkel', 'Color', 'w');
 hold on;
 
 plot(uhrzeit, A_frueling, 'g', 'LineWidth', 2);
-plot(uhrzeit, A_sommer, 'm', 'LineWidth', 2);
-plot(uhrzeit, A_herbst, 'b', 'LineWidth', 2);
-plot(uhrzeit, A_winter, 'r', 'LineWidth', 2);
+plot(uhrzeit, A_sommer, 'r', 'LineWidth', 2);
+plot(uhrzeit, A_herbst, 'm', 'LineWidth', 2);
+plot(uhrzeit, A_winter, 'b', 'LineWidth', 2);
 
 % Himmelsrichtungen markieren
 
@@ -536,6 +536,24 @@ grid on;
 box on;
 hold off;
 
+% Numerische Überprüfung der Taglänge
+
+assert(abs(taglaenge(81) - 12) < toleranz);
+
+assert(taglaenge(172) > taglaenge(355));
+
+assert(all(t_tag > 0 & t_tag < 24));
+
+% Überprüfung der Funktion an den Stichtagen
+
+for i = 1:length(stichtage)
+
+    assert(abs(taglaenge(stichtage(i)) - t_tag(stichtage(i))) < toleranz);
+
+end
+
+disp('Alle Taglängentests bestanden.');
+
 %% Sonnenvektor im Tagesverlauf
 
 % Sonnenvektoren für die Stichtage berechnen
@@ -744,7 +762,7 @@ max_abweichung_n = max(abs(laengen_n - 1));
 
 fprintf('Maximale Abweichung: %.4e\n', max_abweichung_n);
 
-% Überprüfunf mehrerer Azimutwinkel
+% Überprüfung mehrerer Azimutwinkel
 
 n_test_azimut = normalenvektor(35, 0:360);
 
@@ -753,3 +771,113 @@ assert(isequal(size(n_test_azimut), [3, 361]));
 assert(all(abs(vecnorm(n_test_azimut, 2, 1) - 1) < toleranz));
 
 disp('Alle Modulnormalenvektortests bestanden');
+
+%% Leistungsdichte im Tagesverlauf
+
+% Modulausrichtung definieren
+
+n_modul = normalenvektor(35, 180);
+
+% Leistungsdichte für die vier Stichtage berechnen
+
+P_fruehling = leistung(n_modul, s_fruehling);
+P_sommer = leistung(n_modul, s_sommer);
+P_winter = leistung(n_modul, s_winter);
+P_herbst = leistung(n_modul, s_herbst);
+
+% Grafische Darstellung
+
+figure('Name', 'Leistungsdichte im Tagesverlauf', 'Color', 'w');
+
+hold on;
+
+plot(uhrzeit, P_fruehling, 'g', 'LineWidth', 2);
+
+plot(uhrzeit, P_sommer, 'r', 'LineWidth', 2);
+
+plot(uhrzeit, P_herbst, 'm', 'LineWidth', 2);
+
+plot(uhrzeit, P_winter, 'b', 'LineWidth', 2);
+
+% Max Leistungsdichte
+
+yline(1, 'k--', 'Maximalleistung', 'HandleVisibility','off');
+
+xline(12, '--k', 'Sonnenmittag', 'HandleVisibility','off');
+
+% Achsenbeschriftung
+
+xlabel('Sonnenzeit [h]');
+ylabel('Leistungsdichte [kW/m²]');
+
+title('Leistungsdichte eines PV-Moduls');
+
+% Achsenskalierung
+
+xlim([0, 24]);
+ylim([0, 1.1]);
+
+xticks(0:3:24);
+yticks(0:0.2:1);
+
+% Legende
+
+legend('21. März', '21. Juni', '21. September', '21. Dezember', ...
+    'Location', 'best');
+
+grid on;
+box on;
+hold off;
+
+% Numerische Überprüfung der Leistungsfunktion
+
+% Optimale Ausrichtung
+
+assert(abs(leistung([0; 0; 1], [0; 0; 1]) - 1) < toleranz);
+
+% Einfallswinkel von 45°
+
+assert(abs(leistung([0; 0; 1], [0; sind(45); cosd(45)]) - cosd(45)) < toleranz);
+
+% Einfallswinkel von 90°
+
+assert(abs(leistung([1; 0; 0], [0; 0; 1])) < toleranz);
+
+% Sonne auf Modulrückseite
+
+assert(leistung([0; -1; 0], [0; cosd(30); sind(30)]) == 0);
+
+% Keine Leistung unterhalb des Horizonts
+
+assert(leistung([0; -1; 0], [0; -cosd(30); -sind(30)]) == 0);
+
+% Keine Leistung um Mitternacht
+
+assert(leistung(n_modul, sonnenvektor(172, 0)) == 0);
+
+% Physikalischen Wertebereich überprüfen
+
+P_gesamt = [P_herbst, P_winter, P_sommer, P_fruehling];
+
+assert(all(P_gesamt >= 0 & P_gesamt <= 1 + toleranz));
+
+% Dimension der Ausgabe überprüfen
+
+assert(isequal(size(P_sommer), [1, numel(uhrzeit)]));
+
+% Optimale Nachführung überprüfen
+
+s_test = sonnenvektor(172, 12);
+
+assert(abs(leistung(s_test, s_test) - 1) < toleranz);
+
+% Vergleich mit analytischer Lösung für ein horizontales Modul
+
+n_horizontal = normalenvektor(0, 180);
+P_horizontal = leistung(n_horizontal, s_sommer);
+P_ref = max(0, sind(hoehenwinkel(172, uhrzeit)));
+max_fehler_P = max(abs(P_horizontal - P_ref));
+assert(max_fehler_P < toleranz);
+
+fprintf('Maximaler Leistungsfehler: %.4e kW/m²\n', max_fehler_P);
+disp('Alle Leistungsfunktionstests bestanden');
