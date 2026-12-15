@@ -16,8 +16,6 @@ Im Rahmen des Projekts werden verschiedene numerische Verfahren implementiert, a
 - Berechnung der momentanen Leistung sowie der Tages- und Jahresenergie
 - Optimierung der Modulneigung und des Azimutwinkels
 - Vergleich fest ausgerichteter Anlagen mit ein- und zweiachsiger Nachführung
-- Berücksichtigung der geografischen Horizontlinie und des Bergschattens
-- Statistische Untersuchung des Einflusses von Bewölkung
 - Optimierung von Reihenabstand und Modulneigung bei begrenzter Grundfläche
 - Anpassung des Modells an ein gemessenes oder veröffentlichtes Tagesprofil
 - Untersuchung numerischer Fehler und Modellgrenzen
@@ -47,19 +45,6 @@ Im Rahmen des Projekts werden verschiedene numerische Verfahren implementiert, a
 - Vergleich horizontaler, optimal ausgerichteter und nachgeführter Module
 
 **Mindestziel:** Tagessummen horizontaler und vertikaler Module an den vier Stichtagen sowie optimale feste Jahresausrichtung.
-
-### AP 3 – Bergschatten und Bewölkung
-
-**Verantwortlich:** Noch einzutragen
-
-- Beschaffung einer standortbezogenen Horizontlinie in 10°-Schritten
-- Implementierung der Bergverschattung
-- Vergleich der Jahreserträge mit und ohne Bergschatten
-- Beschaffung monatlicher Bewölkungswahrscheinlichkeiten
-- Monte-Carlo-Simulation von 500 Jahren
-- Untersuchung des Einflusses auf die optimale Ausrichtung und Nachführung
-
-**Mindestziel:** Integration der Horizontlinie und Vergleich des Jahresertrags sowie der optimalen Ausrichtung mit und ohne Bergschatten.
 
 ### AP 4 – Mehrere Modulreihen
 
@@ -94,9 +79,7 @@ Im Rahmen des Projekts werden verschiedene numerische Verfahren implementiert, a
 | Nullstellensuche                | `fzero`             | AP 1         |
 | Numerische Integration          | `integral`, `trapz` | AP 2         |
 | Konvergenzanalyse               | Schrittweitenstudie | AP 2         |
-| Unbeschränkte Optimierung       | `fminsearch`        | AP 2, AP 3   |
-| Interpolation                   | `interp1`           | AP 3         |
-| Monte-Carlo-Simulation          | `rand`              | AP 3         |
+| Unbeschränkte Optimierung       | `fminsearch`        | AP 2         |
 | Beschränkte Optimierung         | `fmincon`           | AP 4         |
 | Nichtlineare Ausgleichsrechnung | `lsqcurvefit`       | AP 4         |
 
@@ -108,8 +91,7 @@ Die Arbeitspakete bauen aufeinander auf. Gemeinsame Funktionen sollen mehrfach v
 | ----------------------------------------- | -------------------- | ------------ |
 | `sonnenvektor(tag, uhrzeit)`              | AP 1                 | AP 2–4       |
 | `leistung(n, s)`                          | AP 1                 | AP 2–4       |
-| `jahresertrag(neigung, azimut, optionen)` | AP 2                 | AP 3–4       |
-| `horizont(azimut)`                        | AP 3                 | AP 4         |
+| `jahresertrag(neigung, azimut, optionen)` | AP 2                 | AP 4         |
 
 ### Vorgeschlagene gemeinsame Konventionen
 
@@ -221,22 +203,6 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [ ] Diagramme erstellen
   - [ ] Funktionen vollständig testen und dokumentieren
 
-- [ ] **AP 3 – Bergschatten und Bewölkung**
-  - [ ] Genauen Anlagenstandort festlegen
-  - [ ] Horizontdaten für Innsbruck beschaffen
-  - [ ] Horizontprofil in 10°-Schritten erstellen
-  - [ ] Horizontprofil interpolieren
-  - [ ] Bergverschattung implementieren
-  - [ ] Jahresertrag mit und ohne Bergverschattung vergleichen
-  - [ ] Monatliche Bewölkungswahrscheinlichkeiten beschaffen
-  - [ ] Statistisches Bewölkungsmodell implementieren
-  - [ ] Monte-Carlo-Simulation mit 500 Jahren durchführen
-  - [ ] Simulationsergebnisse statistisch auswerten
-  - [ ] Modulausrichtung unter realistischen Bedingungen optimieren
-  - [ ] Einfluss auf die Nachführung untersuchen
-  - [ ] Diagramme erstellen
-  - [ ] Funktionen vollständig testen und dokumentieren
-
 - [ ] **AP 4 – Mehrere Modulreihen**
   - [ ] Geometrisches Modell der Modulreihen erstellen
   - [ ] Modulabmessungen und Reihenabstände definieren
@@ -299,9 +265,8 @@ Grundlage des Projekts ist das Dokument **„Projekt 10 – Photovoltaik: Aufgab
 | Mitglied   | Verantwortungsbereich             |
 | ---------- | --------------------------------- |
 | Tobias Schranzhofer | AP 1 – Sonnenstand und Tageslänge   |
-| Mitglied 2 | AP 2 – Tages- und Jahressummen    |
-| Mitglied 3 | AP 3 – Bergschatten und Bewölkung |
-| Mitglied 4 | AP 4 – Mehrere Modulreihen        |
+| Julian Hrubesch | AP 2 – Tages- und Jahressummen    |
+| Tim Thißen | AP 4 – Mehrere Modulreihen        |
 
 Der vorgesehene Arbeitsaufwand beträgt ca. 50 Stunden pro Person. Alle Gruppenmitglieder sind gemeinsam für das Gesamtergebnis verantwortlich.
 
