@@ -538,9 +538,9 @@ hold off;
 
 % Numerische Überprüfung der Taglänge
 
-assert(abs(taglaenge(81) - 12) < toleranz);
+assert(abs(tageslaenge(81) - 12) < toleranz);
 
-assert(taglaenge(172) > taglaenge(355));
+assert(tageslaenge(172) > tageslaenge(355));
 
 assert(all(t_tag > 0 & t_tag < 24));
 
@@ -548,7 +548,7 @@ assert(all(t_tag > 0 & t_tag < 24));
 
 for i = 1:length(stichtage)
 
-    assert(abs(taglaenge(stichtage(i)) - t_tag(stichtage(i))) < toleranz);
+    assert(abs(tageslaenge(stichtage(i)) - t_tag(stichtage(i))) < toleranz);
 
 end
 
