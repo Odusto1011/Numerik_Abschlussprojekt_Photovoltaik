@@ -185,8 +185,9 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [X] Sonnenvektor erstellen
   - [X] Modulnormalenvektor erstellen
   - [X] Leistungsfunktion implementieren
-  - [ ] Diagramme erstellen
-  - [ ] Funktionen vollständig testen und dokumentieren
+  - [X] Diagramme erstellen
+  - [X] Funktionen vollständig testen
+  - [ ] Funktionen vollständig dokumentieren
 
 - [ ] **AP 2 – Tages- und Jahressummen**
   - [ ] Numerische Integration mittels `integral` und `trapz`
