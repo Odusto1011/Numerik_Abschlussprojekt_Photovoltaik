@@ -186,7 +186,6 @@ Die folgenden Befehle können direkt im MATLAB Command Window ausgeführt werden
   - [X] Modulnormalenvektor erstellen
   - [X] Leistungsfunktion implementieren
   - [ ] Diagramme erstellen
-  - [ ] Ergebnisse mit Referenzwerten vergleichen
   - [ ] Funktionen vollständig testen und dokumentieren
 
 - [ ] **AP 2 – Tages- und Jahressummen**
