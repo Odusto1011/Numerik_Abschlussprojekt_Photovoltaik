@@ -13,7 +13,7 @@ function delta = deklination(tag)
 
     % Konstanten
 
-    epsilon = 23.44;    % Neigung der Erdachse [Grad]
+    epsilon = 23.45;    % Neigung der Erdachse [Grad]
     T = 365;            % Tage im Jahr
     d0 = 81;            % Phasenverschiebung [Tage]
 

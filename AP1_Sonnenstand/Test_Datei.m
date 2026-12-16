@@ -41,8 +41,8 @@ hold on;
 plot(stichtage, delta_Stichtage, 'ro', 'MarkerSize', 7, 'MarkerFaceColor', 'r');
 
 yline(0, '--k');
-yline(23.44, ':k');
-yline(-23.44, ':k');
+yline(23.45, ':k');
+yline(-23.45, ':k');
 
 % Achsenbeschriftung
 xlabel('Tage des Jahres');
@@ -70,7 +70,7 @@ hold off;
 toleranz = 1e-10;
 
 % Grenze
-assert(all(abs(delta) <= 23.44 + toleranz), 'Fehler: Grenze Überschritten');
+assert(all(abs(delta) <= 23.45 + toleranz), 'Fehler: Grenze Überschritten');
 
 % Nulldurchgang im Frühling
 assert(abs(deklination(81)) < toleranz, 'Fehler: Nulldurchgang im Frühling');
