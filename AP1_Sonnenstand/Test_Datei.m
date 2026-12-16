@@ -881,3 +881,22 @@ assert(max_fehler_P < toleranz);
 
 fprintf('Maximaler Leistungsfehler: %.4e kW/m²\n', max_fehler_P);
 disp('Alle Leistungsfunktionstests bestanden');
+
+% Automatischer Dateiexport
+
+% Zielordner definieren
+
+ordner = "AP1_Sonnenstand_Diagramme";
+
+% Alle geöffneten Diagramme erstellen
+
+figuren = findall(groot, 'Type', 'figure');
+
+% Diagramme exportieren
+
+for i = 1:numel(figuren)
+    dateiname = fullfile(ordner, figuren(i).Name + ".png");
+    exportgraphics(figuren(i), dateiname, 'Resolution', 300);
+end
+
+disp("Alle Diagramme wurden erstellt");
