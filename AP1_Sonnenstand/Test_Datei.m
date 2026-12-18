@@ -875,7 +875,8 @@ assert(abs(leistung(s_test, s_test) - 1) < toleranz);
 
 n_horizontal = normalenvektor(0, 180);
 P_horizontal = leistung(n_horizontal, s_sommer);
-P_ref = max(0, sind(hoehenwinkel(172, uhrzeit)));
+P_ref = max(0, sind( ...
+    hoehenwinkel(172, uhrzeit)));
 max_fehler_P = max(abs(P_horizontal - P_ref));
 assert(max_fehler_P < toleranz);
 

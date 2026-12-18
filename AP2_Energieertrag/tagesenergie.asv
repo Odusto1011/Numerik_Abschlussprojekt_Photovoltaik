@@ -1,0 +1,29 @@
+function E = tagesenergie(tag, neigung, azimut)
+
+    
+
+    n = modulnormale(neigung, azimut);
+
+    P = @(t) arrayfun(@(ti))leistung(n, sonnenvektor(tag, ti)), t);
+
+
+    %Numerische Integration
+    E = integral(P, 0, 24)
+
+end
+
+
+function E = tagesenergie_trapz(tag, neigung, azimut, dt)
+    
+    n = modulnormale(neigung, azimut);
+
+    %Zeitvektor
+    t = 0:dt:24;
+
+    %Leistung zu jedem Zeitpunkt
+    P = arrayfun(@(ti)leistung(n, sonnenvektor(tag, ti)), t);
+
+    %Numerische Integration
+    E = trapz(t, P);
+
+end

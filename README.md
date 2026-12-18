@@ -24,8 +24,6 @@ Im Rahmen des Projekts werden verschiedene numerische Verfahren implementiert, a
 
 ### AP 1 – Sonnenstand und Taglänge
 
-**Verantwortlich:** Noch einzutragen
-
 - Berechnung von Deklination, Stundenwinkel, Höhenwinkel und Azimut
 - Bestimmung von Sonnenaufgang und Sonnenuntergang mittels `fzero`
 - Berechnung der Taglänge für alle Tage des Jahres
@@ -36,7 +34,6 @@ Im Rahmen des Projekts werden verschiedene numerische Verfahren implementiert, a
 
 ### AP 2 – Tages- und Jahressummen
 
-**Verantwortlich:** Noch einzutragen
 
 - Numerische Integration der Leistung mittels `integral` und `trapz`
 - Berechnung der Tagesenergie an vier ausgewählten Stichtagen
@@ -48,7 +45,6 @@ Im Rahmen des Projekts werden verschiedene numerische Verfahren implementiert, a
 
 ### AP 4 – Mehrere Modulreihen
 
-**Verantwortlich:** Noch einzutragen
 
 - Modellierung der gegenseitigen Verschattung von Modulreihen
 - Berechnung des Energieertrags pro Grundfläche
