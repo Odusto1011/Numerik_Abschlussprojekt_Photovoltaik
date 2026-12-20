@@ -15,10 +15,6 @@ function E = tagesenergie(tag, neigung, azimut_modul)
     % Modulnormalvektor
     n = modulnormale(neigung, azimut_modul);
     
-    % Sonnenaufgang und Sonnenuntergang
-    t_auf = sonnenaufgang(tag);
-    t_unter = sonnenuntergang(tag);
-
     % Leistungsfunktion
     P = @(t) leistung(n, sonnenvektor(tag, ti));
 
