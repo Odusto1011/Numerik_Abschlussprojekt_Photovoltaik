@@ -36,52 +36,91 @@ stichtag_namen = {'21. märz', '21. Juni', '21. September', '21.Dezember'};
 neigung = 35;
 azimut = 180;
 
-%% 1. Tagesenergie mit Integral
-E_integral = zeros(size(stichtage));
+%% Tagesenergie mit Integral
+E_integral_trapz = zeros(size(stichtage));
+
+fprintf('\n Tagesenergie mit Integral für 4 Stichtage:\n\n');
 
 for i = 1:length(stichtage)
-    E_integral(i) = tagesenergie(stichtage(i), neigung, azimut);
+    E_integral_trapz(i) = tagesenergie(stichtage(i), neigung, azimut);
 
-    fprintf('%s: %.6f kWh/m^2 \n', stichtag_namen{i}, E_integral(i));
-
-    assert(E_integral(i) > 0, ...
+    assert(E_integral_trapz(i) > 0, ...
         'Fehler: Tagesenergie muss positiv sein');
-    assert(isfinite(E_integral(i)), ...
+    assert(isfinite(E_integral_trapz(i)), ...
         'Fehler: Ungültiger Energiewert');
 
+    fprintf('%s: %.6f kWh/m² \n', stichtag_namen{i}, E_integral_trapz(i));
+
 end
 
-disp('Alle Tagesenergietests bestanden')
+fprintf('\nAlle Tagesenergietests bestanden\n\n')
 
-%% 2. Tagesenergie mit trapz
+%% Tagesenergie mit trapz
 
 dt = 0.01;
-
 E_trapz = zeros(size(stichtage));
 
-fehler = zeros(size(stichtage));
+fprintf('\n Tagesenergie mit Integral für 4 Stichtage:\n\n');
 
 for i = 1:length(stichtage)
-    E_trapz(i) = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
+    E_integral_trapz(i) = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
 
-    % Relative Abweichung trapz - integral
-    fehler(i) = abs(E_trapz(i) - E_integral(i)) / abs(E_integral(i)) * 100;
+    assert(E_integral_trapz(i) > 0, ...
+        'Fehler: Tagesenergie muss positiv sein');
+    assert(isfinite(E_integral_trapz(i)), ...
+        'Fehler: Ungültiger Energiewert');
 
-    fprintf('%s:\n', stichtag_namen{i});
-    fprintf('  integral: %.6f kWh/m²\n', E_integral(i));
-    fprintf('  trapz:    %.6f kWh/m²\n', E_trapz(i));
-    fprintf('  Fehler:   %.6f %%\n', fehler(i))
-
-    % Überprügung Genauigkeit
-    % assert(fehler(i) <= genauigkeit, 'Fehler: Genauigkeit von 0.1% nicht erreicht')
+    fprintf('%s: %.6f kWh/m² \n', stichtag_namen{i}, E_integral_trapz(i));
 
 end
 
-disp('\n Beide Integrationsverfahren bestanden\n');
+fprintf('\nAlle Tagesenergietests mit trapz bestanden\n\n')
+
+
+%% Vergleich der beiden Integrationsverfahren
+
+% Referenzenergien der 4 Stichtage
+E_ref = zeros(size(stichtage));
+
+for i = 1:length(stichtage)
+    E_ref(i) = tagesenergie(stichtage(i), neigung, azimut);
+
+end
+
+% absolute Fehlertoleranz: 0.1% der maximalen Tagesenergie
+tol_abs = 0.001 * max(E_ref);
+
+fprintf('Vergleich der beiden Integrationsverfahren:\n\n')
+for i = 1:length(stichtage)
+
+    % Referenzwert
+    E_integral = tagesenergie(stichtage(i), neigung, azimut);
+
+    % Numerischer Wert
+    E_trapz = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
+    
+    %Absoluter Fehler
+    fehler_abs = abs(E_trapz - E_integral);
+
+    % Relativer Fehler
+    fehler_rel = abs(E_trapz - E_integral) / abs(E_integral) * 100;
+
+
+    fprintf('Tag %d:\n', stichtage(i));    
+    fprintf('Absoluter Fehler = %.8f kWh/m²\n', fehler_abs);
+    fprintf('Relativer Fehler = %.8f kWh/m²\n\n', fehler_rel);
+
+    % Test
+    assert(fehler_abs <= tol_abs, ...
+        'Vergleich für Tag %d nicht bestanden', stichtage(i));
+end
+
+fprintf(' Beide Integrationsverfahren bestanden\n\n');
 
 
 
 %% 3. Schrittweitenstudie
+fprintf('\nÜberprüfung der Schrittweitenstudie:\n\n')
 
 % Beispiel: Sommertag
 ergebnisse = schrittweitenstudie(172, neigung, azimut);
@@ -98,8 +137,12 @@ assert(ergebnisse.Fehler_prozent(end) <= genauigkeit, ...
 
 disp('Schrittweitenstudie erfolgreich');
 
-%% Jahresenergie berechnen
 
+
+
+
+%% Jahresenergie berechnen
+fprintf('\nÜberprüfung der Jahresenergie:\n\n')
 % Jahresenergie mit Integral
 E_jahr = jahresertrag(neigung, azimut);
 
@@ -120,9 +163,9 @@ assert(fehler_jahr <= genauigkeit, ...
 
 
 % Ausgabe der Ergebnisse
-fprintf('Jahresenergie integral: %.4f kWh/m²\n', E_jahr);
+fprintf('\nJahresenergie integral: %.4f kWh/m²\n', E_jahr);
 fprintf('Jahresenergie trapz:    %.4f kWh/m²\n', E_jahr_trapz);
 fprintf('Relative Abweichung:    %.6f %%\n', fehler_jahr);
 
-disp('Jahresnergietests bestanden');
+fprintf('\nJahresnergietests bestanden');
 
