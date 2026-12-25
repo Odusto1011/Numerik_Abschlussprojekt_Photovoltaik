@@ -13,14 +13,14 @@ function E = tagesenergie(tag, neigung, azimut_modul)
 % E             - Tagesenergie [kWh/m^2]
 
     % Modulnormalvektor
-    n = modulnormale(neigung, azimut_modul);
+    n = normalenvektor(neigung, azimut_modul);
     
     % Leistungsfunktion
-    P = @(t) leistung(n, sonnenvektor(tag, ti));
+    P = @(t) arrayfun(@(ti) leistung(n, sonnenvektor(tag, ti)), t);
 
 
     %Numerische Integration
-    E = integral(P, 0, 24)
+    E = integral(P, 0, 24);
 
 end
 

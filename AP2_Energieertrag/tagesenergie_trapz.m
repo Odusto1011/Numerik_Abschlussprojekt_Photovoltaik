@@ -5,7 +5,7 @@ function E = tagesenergie_trapz(tag, neigung, azimut_modul, dt)
 % dt - Integrationsschrittweite
 
     %Modulnormalvektor
-    n = normalvektor(neigung, azimut_modul)
+    n = normalenvektor(neigung, azimut_modul);
 
     % Sonnenaufgang und Sonnenuntergang
     t_auf = sonnenaufgang(tag);
