@@ -169,3 +169,33 @@ fprintf('Relative Abweichung:    %.6f %%\n', fehler_jahr);
 
 fprintf('\nJahresnergietests bestanden');
 
+
+%% Vergleich feste optimale Ausrichtung mit Südausrichtung
+fprintf('\nÜberprüfung der Optimierung:\n\n')
+
+% Referenz Neigung, Azimut und daraus resultierender Jahresertrag
+neigung_ref = 0;
+azimut_ref = 0;
+E_ref = jahresertrag(neigung_ref, azimut_ref);
+
+% Berechnung der optimierten ausrichtung
+[neigung_opt, azimut_opt, E_opt] = optimierung_ausrichtung();
+
+% Plausibilitätsprüfungen
+assert(neigung_opt >= 0 && neigung_opt <= 90, ...
+    'Fehler: ungültige optimierte Neigung');
+assert(E_opt > 0, ...
+    'Fehler: ungültige optimierte Energie');
+assert(isfinite(E_opt), ...
+    'Fehler: ungültige optimierte Energie');
+    
+    %Berechnung der Verbesserung von flacher zur optimierten Ausrichtung
+    verbesserung = (E_opt - E_ref) / E_ref * 100;
+
+% Ausgabe der Ergebnisse
+fprintf('optimierte Neigung:             %.2f Grad\n', neigung_opt);
+fprintf('optimierter Azimut:              %.2f Grad\n', azimut_opt);
+fprintf('Jahresertrag:        %.6f kWh/m^2\n', E_opt);
+fprintf('\nVergleich mit flacher Ausrichtung:\n');
+fprintf('Referenzertrag:      %.6f kWh/m^2\n', E_ref);
+fprintf('Ertragsverbesserung: %.4f %%\n', verbesserung);
