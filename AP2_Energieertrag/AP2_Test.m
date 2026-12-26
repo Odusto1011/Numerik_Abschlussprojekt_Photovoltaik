@@ -32,52 +32,95 @@ stichtage = [80, 172, 264, 355];
 
 stichtag_namen = {'21. märz', '21. Juni', '21. September', '21.Dezember'};
 
-% Modulausrichungen definieren
-neigung = 35;
-azimut = 180;
+% horizontale und vertikale Ausrichtungen definieren.
+neigung_horizontal = 0;
+neigung_vertikal = 90;
+azimut = 180; %feste Ausrichtung nach Süden
+
+
+
 
 %% Tagesenergie mit Integral
-E_integral_trapz = zeros(size(stichtage));
+E_integral_horizontal = zeros(size(stichtage));
+E_integral_vertikal = zeros(size(stichtage));
 
 fprintf('\n Tagesenergie mit Integral für 4 Stichtage:\n\n');
 
 for i = 1:length(stichtage)
-    E_integral_trapz(i) = tagesenergie(stichtage(i), neigung, azimut);
-
-    assert(E_integral_trapz(i) > 0, ...
-        'Fehler: Tagesenergie muss positiv sein');
-    assert(isfinite(E_integral_trapz(i)), ...
-        'Fehler: Ungültiger Energiewert');
-
-    fprintf('%s: %.6f kWh/m² \n', stichtag_namen{i}, E_integral_trapz(i));
+    
+    % horizontale Ausrichtung
+    E_integral_horizontal(i) = tagesenergie(stichtage(i), neigung_horizontal, azimut);
+    % vertikale Ausrichtung
+    E_integral_vertikal(i) = tagesenergie(stichtage(i), neigung_vertikal, azimut);
+    
+    % Plausibilitätsprüfung
+    assert(E_integral_horizontal(i) > 0 && isfinite(E_integral_horizontal(i)), ...
+        'Fehler: ungültige horizontale Tagesenergie mit integral');
+    assert(E_integral_vertikal(i) > 0 && isfinite(E_integral_vertikal(i)), ...
+        'Fehler: ungültige vertikale Tagesenergie mit integral');
 
 end
 
-fprintf('\nAlle Tagesenergietests bestanden\n\n')
+% Ergebnistabelle erstellen
+ergebnisse_integral = table( ...
+    stichtag_namen', ...
+    E_integral_horizontal', ...
+    E_integral_vertikal', ...
+    'VariableNames', { ...
+    'Stichtag', ...
+    'Horizontal [kWh/m²] ', ...
+    'Vertikal [kWh/m²]'});
+
+% Ergebnisse ausgeben
+fprintf('\nTagesenergie mit Integral:\n\n');
+disp(ergebnisse_integral);
+
+
+
 
 %% Tagesenergie mit trapz
 
+% Integrationsschrittweite
 dt = 0.01;
-E_trapz = zeros(size(stichtage));
 
-fprintf('\n Tagesenergie mit trapz für 4 Stichtage:\n\n');
+% Speicher reservieren
+E_trapz_horizontal = zeros(size(stichtage));
+E_trapz_vertikal = zeros(size(stichtage));
 
+% Tagesenergien berechnen
 for i = 1:length(stichtage)
-    E_integral_trapz(i) = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
+    % horizontale Ausrichtung
+    E_trapz_horizontal(i) = tagesenergie_trapz(stichtage(i), neigung_horizontal, azimut, dt);
+    % vertikale Ausrichtung
+    E_trapz_vertikal(i) = tagesenergie_trapz(stichtage(i), neigung_vertikal, azimut, dt);
 
-    assert(E_integral_trapz(i) > 0, ...
-        'Fehler: Tagesenergie muss positiv sein');
-    assert(isfinite(E_integral_trapz(i)), ...
-        'Fehler: Ungültiger Energiewert');
-
-    fprintf('%s: %.6f kWh/m² \n', stichtag_namen{i}, E_integral_trapz(i));
-
+    % Plausibilitätsprüfung
+    assert(E_trapz_horizontal(i) > 0 && isfinite(E_trapz_horizontal(i)), ...
+        'Fehler: ungültige horizontale Tagesenergie mit trapz');
+    assert(E_trapz_vertikal(i) > 0 && isfinite(E_trapz_vertikal(i)), ...
+        'Fehler: ungültige vertikale Tagesenergie mit trapz');
 end
 
-fprintf('\nAlle Tagesenergietests mit trapz bestanden\n\n')
 
+% Ergebnistabelle erstellen
+Ergebnisse_trapz = table( ...
+    stichtag_namen', ...
+    E_trapz_horizontal', ...
+    E_trapz_vertikal', ...
+    'VariableNames', { ...
+    'Stichtag', ...
+    'Horizontal [kWh/m²]', ...
+    'Vertikal [kWh/m²]'});
+
+% Ergebnisse ausgeben
+fprintf('\nTagesenergie mit Trapezregel (trapz):\n\n');
+disp(Ergebnisse_trapz);
 
 %% Vergleich der beiden Integrationsverfahren
+
+% Modulausrichungen definieren
+neigung = 35;
+azimut = 180;
 
 % Referenzenergien der 4 Stichtage
 E_ref = zeros(size(stichtage));
