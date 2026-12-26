@@ -33,7 +33,8 @@ stichtage = [80, 172, 264, 355];
 stichtag_namen = {'21. märz', '21. Juni', '21. September', '21.Dezember'};
 
 % Modulausrichungen definieren
-neigung = 35;
+neigung_horizontal = 0;
+neigung_vertikal = 90
 azimut = 180;
 
 %% Tagesenergie mit Integral
@@ -42,7 +43,7 @@ E_integral_trapz = zeros(size(stichtage));
 fprintf('\n Tagesenergie mit Integral für 4 Stichtage:\n\n');
 
 for i = 1:length(stichtage)
-    E_integral_trapz(i) = tagesenergie(stichtage(i), neigung, azimut);
+    E_integral_trapz(i) = tagesenergie(stichtage(i), neigung_horizontal, azimut);
 
     assert(E_integral_trapz(i) > 0, ...
         'Fehler: Tagesenergie muss positiv sein');
@@ -60,10 +61,10 @@ fprintf('\nAlle Tagesenergietests bestanden\n\n')
 dt = 0.01;
 E_trapz = zeros(size(stichtage));
 
-fprintf('\n Tagesenergie mit Integral für 4 Stichtage:\n\n');
+fprintf('\n Tagesenergie mit trapz für 4 Stichtage:\n\n');
 
 for i = 1:length(stichtage)
-    E_integral_trapz(i) = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
+    E_integral_trapz(i) = tagesenergie_trapz(stichtage(i), neigung_horizontal, azimut, dt);
 
     assert(E_integral_trapz(i) > 0, ...
         'Fehler: Tagesenergie muss positiv sein');
@@ -83,7 +84,7 @@ fprintf('\nAlle Tagesenergietests mit trapz bestanden\n\n')
 E_ref = zeros(size(stichtage));
 
 for i = 1:length(stichtage)
-    E_ref(i) = tagesenergie(stichtage(i), neigung, azimut);
+    E_ref(i) = tagesenergie(stichtage(i), neigung_horizontal, azimut);
 
 end
 
@@ -94,10 +95,10 @@ fprintf('Vergleich der beiden Integrationsverfahren:\n\n')
 for i = 1:length(stichtage)
 
     % Referenzwert
-    E_integral = tagesenergie(stichtage(i), neigung, azimut);
+    E_integral = tagesenergie(stichtage(i), neigung_horizontal, azimut);
 
     % Numerischer Wert
-    E_trapz = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
+    E_trapz = tagesenergie_trapz(stichtage(i), neigung_horizontal, azimut, dt);
     
     %Absoluter Fehler
     fehler_abs = abs(E_trapz - E_integral);
@@ -123,7 +124,7 @@ fprintf(' Beide Integrationsverfahren bestanden\n\n');
 fprintf('\nÜberprüfung der Schrittweitenstudie:\n\n')
 
 % Beispiel: Sommertag
-ergebnisse = schrittweitenstudie(172, neigung, azimut);
+ergebnisse = schrittweitenstudie(172, neigung_horizontal, azimut);
 
 % Überprüfung der Ergebnisse
 assert(all(isfinite(ergebnisse.Energie_kWh_m2)), ...
@@ -144,10 +145,10 @@ disp('Schrittweitenstudie erfolgreich');
 %% Jahresenergie berechnen
 fprintf('\nÜberprüfung der Jahresenergie:\n\n')
 % Jahresenergie mit Integral
-E_jahr = jahresertrag(neigung, azimut);
+E_jahr = jahresertrag(neigung_horizontal, azimut);
 
 % Jahresnergie mit trapz
-E_jahr_trapz = jahresertrag_trapz(neigung, azimut, dt);
+E_jahr_trapz = jahresertrag_trapz(neigung_horizontal, azimut, dt);
 
 % Relative abweichung trapz - Integral
 fehler_jahr = abs(E_jahr_trapz - E_jahr) / abs(E_jahr) .* 100;
@@ -161,7 +162,6 @@ assert(isfinite(E_jahr), ...
 assert(fehler_jahr <= genauigkeit, ...
 'Fehler: Jahresenergie weicht zu stark ab');
 
-
 % Ausgabe der Ergebnisse
 fprintf('\nJahresenergie integral: %.4f kWh/m²\n', E_jahr);
 fprintf('Jahresenergie trapz:    %.4f kWh/m²\n', E_jahr_trapz);
@@ -170,16 +170,97 @@ fprintf('Relative Abweichung:    %.6f %%\n', fehler_jahr);
 fprintf('\nJahresnergietests bestanden');
 
 
-%% Vergleich optimale Ausrichtung mit fester Südausrichtung
-E_ref = jahresertrag(neigung, azimut);
+
+%% Berechnung und Prüfen feste optimale Ausrichtung
+fprintf('\nÜberprüfung und Ausgabe der Optimierung:\n\n')
+
+% Berechnung der optimierten ausrichtung
 [neigung_opt, azimut_opt, E_opt] = optimierung_ausrichtung();
 
+% Plausibilitätsprüfungen
+assert(neigung_opt >= 0 && neigung_opt <= 90, ...
+    'Fehler: ungültige optimierte Neigung');
 assert(E_opt > 0, ...
     'Fehler: ungültige optimierte Energie');
 assert(isfinite(E_opt), ...
     'Fehler: ungültige optimierte Energie');
     
-    %Berechnung der Differenz der optimisi
-    verbesserung = (E_opt - E_ref) / E_ref * 100;
 
 % Ausgabe der Ergebnisse
+fprintf('optimierte Neigung:             %.2f Grad\n', neigung_opt);
+fprintf('optimierter Azimut:              %.2f Grad\n', azimut_opt);
+
+
+%% Vergleich nachfuehrung_einachsig & nachfuehrung_zweiachsig mit horizontaler und optimaler Ausrichtung
+
+% Referenz Neigung, Azimut und daraus resultierender Jahresertrag
+neigung_ref = 0;
+azimut_ref = 0;
+E_ref = jahresertrag(neigung_ref, azimut_ref);
+
+% Schrittweite
+dt = 0.1;
+
+% Berechnung der jahreserträge für ein- und zweiachsige Führung
+E_jahr_einachsig = nachfuehrung_einachsig(dt);
+E_jahr_zweiachsig = nachfuehrung_zweiachsig(dt);
+
+
+% Plausibilitätsprüfungen
+assert(E_jahr_einachsig > 0, ...
+    'Fehler: ungültige einachsige Energie');
+assert(isfinite(E_jahr_einachsig), ...
+    'Fehler: ungültige einachsige Energie');
+
+assert(E_jahr_zweiachsig > 0, ...
+    'Fehler: ungültige zweiachsige Energie');
+assert(isfinite(E_jahr_zweiachsig), ...
+    'Fehler: ungültige zweiachsige Energie');
+
+%Berechnung der Verbesserung von flacher zur optimierten Ausrichtung
+verbesserung_opt_ref = (E_opt - E_ref) / E_ref * 100;
+
+%Berechnung der Verbesserung von einachsiger zur flachen und optimierten Ausrichtung
+verbesserung_ein_flach = (E_jahr_einachsig - E_ref) / E_ref * 100;
+verbesserung_ein_optimiert = (E_jahr_einachsig - E_opt) / E_opt * 100;
+
+%Berechnung der Verbesserung von zweiachsiger zur flachen und optimierten Ausrichtung
+verbesserung_zwei_flach = (E_jahr_zweiachsig - E_ref) / E_ref * 100;
+verbesserung_zwei_optimiert = (E_jahr_zweiachsig - E_opt) / E_opt * 100;
+
+% Ergebnistabelle
+Ausrichtung = {
+    'Flach [kWh/m²]';
+    'Optimiert [kWh/m²]';
+    'Einachsig [kWh/m²]';
+    'Zweiachsig [kWh/m²]'
+    };
+
+Jahresertrag = [
+    E_ref;
+    E_opt;
+    E_jahr_einachsig;
+    E_jahr_zweiachsig
+];
+
+Verbesserung_flach = [
+    NaN;
+    verbesserung_opt_ref;
+    verbesserung_ein_flach;
+    verbesserung_zwei_flach;
+    ];
+
+Verbesserung_optimiert = [
+    (E_ref - E_opt) / E_opt * 100;
+    NaN;
+    verbesserung_ein_optimiert;
+    verbesserung_zwei_optimiert;
+    ];
+
+Ergebnistabelle = table( ...
+    Ausrichtung, ...
+    Jahresertrag, ...
+    Verbesserung_flach, ...
+    Verbesserung_optimiert);
+
+disp(Ergebnistabelle)

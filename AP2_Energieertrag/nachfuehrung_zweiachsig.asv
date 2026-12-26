@@ -1,0 +1,34 @@
+function [neigung_zweiachsig, azimut_zweiachsig, E_jahr] = nachfuehrung_zweiachsig()
+
+    % Initialisierung des Jahresertrags
+    E_jahr = 0;
+
+    % Schleife, die jeden Tag aufaddiert
+    for tag = 1:365
+        % Sonnenauf- und -untergang
+        t_auf = sonnenaufgang(tag);
+        t_unter = sonnenuntergang(tag);
+
+        % Zeitvektor
+        t = linspace(t_auf, t_unter, 1000);
+
+        % Sonnenvektor für den betreffenden Tag
+        s = sonnenvektor(tag, t);
+
+        % Ideale Nachführung
+        % Modulnormalvektor entspricht Sonnenvektor
+        n = s;
+
+        % Normalisieren
+        n = n ./ norm(n);
+
+        % Leistung
+        P = leistung(n, s);
+
+        % Tagesenergie integrieren und aufeinander addieren
+        E_jahr = E_jahr + trapz(t, P);
+
+        neigung_zweiachsig = n(:,1);
+        a
+    end
+end
