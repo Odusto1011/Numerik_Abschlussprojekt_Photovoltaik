@@ -123,42 +123,51 @@ neigung = 35;
 azimut = 180;
 
 % Referenzenergien der 4 Stichtage
-E_ref = zeros(size(stichtage));
+E_integral = zeros(size(stichtage));
+E_trapz = zeros(size(stichtage));
+
+
 
 for i = 1:length(stichtage)
-    E_ref(i) = tagesenergie(stichtage(i), neigung, azimut);
+
+    % Energie mit integral
+    E_integral(i) = tagesenergie(stichtage(i), neigung, azimut);
+
+    % Energie mit trapz
+    E_trapz(i) = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
+    
+    % Absolute Abweichung
+    fehler_abs(i) = abs(E_trapz(i) - E_integral(i));
+
+    % Relative Abweichung in Prozentww
+    fehler_rel(i) = fehler_abs(i) / abs(E_integral(i)) * 100;
 
 end
 
 % absolute Fehlertoleranz: 0.1% der maximalen Tagesenergie
-tol_abs = 0.001 * max(E_ref);
+tol_abs = 0.001 * max(E_integral);
 
-fprintf('Vergleich der beiden Integrationsverfahren:\n\n')
-for i = 1:length(stichtage)
+% Automatisierte Überprüfung
+assert(all(fehler_abs <= tol_abs), ...
+    'Fehler: Absolute Abweichung überschreitet die Toleranz');
 
-    % Referenzwert
-    E_integral = tagesenergie(stichtage(i), neigung, azimut);
+% Ergebnistabelle erstellen
+Vergleich_Integrationsverfahren = table( ...
+    stichtag_namen', ...
+    E_integral', ...
+    E_trapz', ...
+    fehler_abs', ...
+    fehler_rel',...
+    'VariableNames', { ...
+    'Stichtag' ...
+    'integral [kWh/m²]', ...
+    'Ttbweichung absolut [kWh/m²]', ...
+    'Abweichung relativ [%]'});
 
-    % Numerischer Wert
-    E_trapz = tagesenergie_trapz(stichtage(i), neigung, azimut, dt);
-    
-    %Absoluter Fehler
-    fehler_abs = abs(E_trapz - E_integral);
+% Ergebnisse ausgeben
+fprintf('\n Vergleich der Integrationsverfahren:\n\n');
+disp(Vergleich_Integrationsverfahren);
 
-    % Relativer Fehler
-    fehler_rel = abs(E_trapz - E_integral) / abs(E_integral) * 100;
-
-
-    fprintf('Tag %d:\n', stichtage(i));    
-    fprintf('Absoluter Fehler = %.8f kWh/m²\n', fehler_abs);
-    fprintf('Relativer Fehler = %.8f kWh/m²\n\n', fehler_rel);
-
-    % Test
-    assert(fehler_abs <= tol_abs, ...
-        'Vergleich für Tag %d nicht bestanden', stichtage(i));
-end
-
-fprintf(' Beide Integrationsverfahren bestanden\n\n');
 
 
 
