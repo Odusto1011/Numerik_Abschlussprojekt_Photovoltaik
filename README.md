@@ -102,7 +102,7 @@ Die folgenden Konventionen werden beim Gruppentreffen gemeinsam abgestimmt.
 | Uhrzeit                  | Dezimalstunden in Sonnenzeit                  |
 | Tag des Jahres           | 1–365                                         |
 | Leistung pro Modulfläche | kW/m²                                         |
-| Energie pro Modulfläche  | kWh/m²                                        |
+| Energie pro Modulfläche (90°) | 1 kWh/m²                                        |
 | Modullänge               | m                                             |
 | Reihenabstand            | m, Vorderkante zu Vorderkante                 |
 | Grundfläche              | m²                                            |
